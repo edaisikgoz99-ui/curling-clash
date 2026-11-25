@@ -1,0 +1,31 @@
+{
+ "pixelsPerMetre": 110.0,
+ "banner": [
+  178,
+  510
+ ],
+ "hook": [
+  89.0,
+  11.000000000000004
+ ],
+ "pole": 57.2,
+ "designs": 2,
+ "leagues": {
+  "caylak": {
+   "tr": "caylak_tr.png",
+   "en": "caylak_en.png"
+  },
+  "profesyonel": {
+   "tr": "profesyonel_tr.png",
+   "en": "profesyonel_en.png"
+  },
+  "elit": {
+   "tr": "elit_tr.png",
+   "en": "elit_en.png"
+  },
+  "buz_efsanesi": {
+   "tr": "buz_efsanesi_tr.png",
+   "en": "buz_efsanesi_en.png"
+  }
+ }
+}

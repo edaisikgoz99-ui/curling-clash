@@ -1,0 +1,104 @@
+{
+ "unitsPerMetre": 289.65517241379314,
+ "yawSteps": 60,
+ "headHeight": 1.35,
+ "views": {
+  "follow": {
+   "pixelsPerMetre": 130.0,
+   "anchor": [
+    125,
+    296
+   ],
+   "head": {
+    "file": "follow_head.png",
+    "columns": 10,
+    "frames": 60,
+    "cell": [
+     192,
+     139
+    ],
+    "offset": [
+     29,
+     32
+    ]
+   },
+   "tripod": {
+    "file": "follow_tripod.png",
+    "size": [
+     194,
+     203
+    ],
+    "offset": [
+     7,
+     115
+    ]
+   },
+   "back": 7.0,
+   "height": 3.4040476190476188
+  },
+  "rear": {
+   "pixelsPerMetre": 130.0,
+   "anchor": [
+    125,
+    296
+   ],
+   "head": {
+    "file": "rear_head.png",
+    "columns": 10,
+    "frames": 60,
+    "cell": [
+     191,
+     114
+    ],
+    "offset": [
+     29,
+     38
+    ]
+   },
+   "tripod": {
+    "file": "rear_tripod.png",
+    "size": [
+     195,
+     191
+    ],
+    "offset": [
+     6,
+     117
+    ]
+   },
+   "back": 7.5,
+   "height": 1.940238095238095
+  },
+  "top": {
+   "pixelsPerMetre": 100.0,
+   "anchor": [
+    95.0,
+    95.0
+   ],
+   "head": {
+    "file": "top_head.png",
+    "columns": 1,
+    "frames": 1,
+    "cell": [
+     137,
+     37
+    ],
+    "offset": [
+     32,
+     80
+    ]
+   },
+   "tripod": {
+    "file": "top_tripod.png",
+    "size": [
+     152,
+     101
+    ],
+    "offset": [
+     0,
+     30
+    ]
+   }
+  }
+ }
+}

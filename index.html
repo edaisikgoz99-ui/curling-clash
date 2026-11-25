@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!--
+    The placeholder below is replaced by the `--base-href` argument of
+    `flutter build web`. It has to start and end with a slash; pass the
+    sub-path when the game is not served from the root of its site.
+  -->
+  <base href="/curling-clash/">
+
+  <meta charset="UTF-8">
+  <meta name="description" content="Curling Clash: drag to throw, tilt to steer, sweep to the button.">
+  <meta name="theme-color" content="#030D1E">
+
+  <!-- iPhone: "Add to Home Screen" opens the game full screen, like an app. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Curling Clash">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Curling Clash</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* The game is played by dragging: the page itself must never scroll,
+       bounce, zoom, select or open the long-press menu under the finger. */
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      background: #030D1E;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #boot {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: #93E8FF;
+      font: 600 15px -apple-system, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.08em;
+      transition: opacity 0.3s;
+    }
+    #boot img { width: 132px; height: 132px; border-radius: 28px; }
+    #boot.done { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      #boot span { animation: boot-pulse 1.4s ease-in-out infinite; }
+    }
+    @keyframes boot-pulse { 50% { opacity: 0.35; } }
+  </style>
+</head>
+<body>
+  <!-- Shown while the engine downloads; removed on the game's first frame. -->
+  <div id="boot">
+    <img src="icons/Icon-192.png" alt="">
+    <span>CURLING CLASH</span>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('boot');
+      if (!boot) return;
+      boot.classList.add('done');
+      setTimeout(function () { boot.remove(); }, 400);
+    });
+
+    // Steering by tilt. An iPhone hands out its motion sensor only after the
+    // player allows it, and only lets a page ask from inside a touch; so the
+    // first touch anywhere asks, once. Other browsers need no asking.
+    (function () {
+      var Motion = window.DeviceMotionEvent;
+      if (!Motion || typeof Motion.requestPermission !== 'function') return;
+      function ask() {
+        window.removeEventListener('touchend', ask, true);
+        window.removeEventListener('click', ask, true);
+        Motion.requestPermission().catch(function () {});
+      }
+      window.addEventListener('touchend', ask, true);
+      window.addEventListener('click', ask, true);
+    })();
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
