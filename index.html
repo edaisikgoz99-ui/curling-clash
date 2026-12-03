@@ -91,6 +91,67 @@
     })();
   </script>
 
+  <script>
+    // Render resolution. A phone screen has three device pixels per point;
+    // drawing every one of them more than doubles the work of drawing two,
+    // for a difference the eye barely finds in a moving game. The game is
+    // drawn at no more than two and the browser scales it up. `?dpr=3` in
+    // the address lifts the limit, for comparing.
+    (function () {
+      var query = new URLSearchParams(location.search);
+      var real = window.devicePixelRatio || 1;
+      var limit = parseFloat(query.get('dpr')) || 2;
+      window.__realDevicePixelRatio = real;
+      if (real > limit) {
+        Object.defineProperty(window, 'devicePixelRatio', {
+          get: function () { return limit; },
+          configurable: true
+        });
+      }
+    })();
+
+    // `?perf` in the address: frame rate on screen, for measuring on a phone
+    // where there is no console to read. The second line is what the game
+    // itself reports (time to build a frame, time to rasterise it).
+    (function () {
+      if (!new URLSearchParams(location.search).has('perf')) return;
+      var panel = document.createElement('pre');
+      panel.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9;' +
+          'margin:0;padding:6px 8px;border-radius:6px;pointer-events:none;' +
+          'background:rgba(0,0,0,.72);color:#7CFC9A;font:11px/1.35 monospace;';
+      document.body.appendChild(panel);
+      var NL = String.fromCharCode(10);
+      var gameLine = '';
+      var log = console.log;
+      console.log = function (first) {
+        if (typeof first === 'string' && first.indexOf('perf:') === 0) {
+          gameLine = first.slice(6);
+        }
+        return log.apply(console, arguments);
+      };
+      var last = performance.now(), since = last, frames = 0, worst = 0;
+      function tick(now) {
+        var gap = now - last;
+        last = now;
+        frames++;
+        if (gap > worst) worst = gap;
+        if (now - since >= 1000) {
+          panel.textContent =
+              Math.round(frames * 1000 / (now - since)) + ' fps, worst ' +
+              Math.round(worst) + ' ms' + NL + gameLine + NL +
+              'dpr ' + window.devicePixelRatio + ' of ' +
+              window.__realDevicePixelRatio + ', ' +
+              window.innerWidth + 'x' + window.innerHeight;
+          since = now;
+          frames = 0;
+          worst = 0;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
