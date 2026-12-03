@@ -106,11 +106,17 @@
           'background:rgba(0,0,0,.72);color:#7CFC9A;font:11px/1.35 monospace;';
       document.body.appendChild(panel);
       var NL = String.fromCharCode(10);
+      // Which build this is, so an old copy held by the browser can be told
+      // apart: when this page was published, and the stamp the game's own
+      // code was built with (it reports that itself, on its first frames).
+      var page = 'page ' + document.lastModified;
+      var stamp = 'game ?';
       var gameLine = '';
       var log = console.log;
       console.log = function (first) {
-        if (typeof first === 'string' && first.indexOf('perf:') === 0) {
-          gameLine = first.slice(6);
+        if (typeof first === 'string') {
+          if (first.indexOf('perf:') === 0) gameLine = first.slice(6);
+          if (first.indexOf('build-stamp:') === 0) stamp = 'game ' + first.slice(13);
         }
         return log.apply(console, arguments);
       };
@@ -126,7 +132,8 @@
               Math.round(worst) + ' ms' + NL + gameLine + NL +
               'dpr ' + window.devicePixelRatio + ' of ' +
               window.__realDevicePixelRatio + ', ' +
-              window.innerWidth + 'x' + window.innerHeight;
+              window.innerWidth + 'x' + window.innerHeight + NL +
+              page + NL + stamp;
           since = now;
           frames = 0;
           worst = 0;
