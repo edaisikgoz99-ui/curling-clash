@@ -74,21 +74,6 @@
       boot.classList.add('done');
       setTimeout(function () { boot.remove(); }, 400);
     });
-
-    // Steering by tilt. An iPhone hands out its motion sensor only after the
-    // player allows it, and only lets a page ask from inside a touch; so the
-    // first touch anywhere asks, once. Other browsers need no asking.
-    (function () {
-      var Motion = window.DeviceMotionEvent;
-      if (!Motion || typeof Motion.requestPermission !== 'function') return;
-      function ask() {
-        window.removeEventListener('touchend', ask, true);
-        window.removeEventListener('click', ask, true);
-        Motion.requestPermission().catch(function () {});
-      }
-      window.addEventListener('touchend', ask, true);
-      window.addEventListener('click', ask, true);
-    })();
   </script>
 
   <script>
